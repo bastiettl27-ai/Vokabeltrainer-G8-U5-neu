@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>DEBUG TEST</title>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .box { border: 2px solid #3b82f6; padding: 20px; display: inline-block; border-radius: 10px; }
+        button { padding: 15px 30px; font-size: 1.2rem; cursor: pointer; background: #3b82f6; color: white; border: none; border-radius: 5px; }
+        .hidden { display: none; }
+        .tag { display: inline-block; padding: 10px; margin: 5px; background: #333; cursor: pointer; border-radius: 5px; }
+        .selected { background: #10b981; }
+    </style>
+</head>
+<body>
+
+    <div id="s1" class="box">
+        <h1>SCHRITT 1</h1>
+        <button onclick="go2()">KLICK MICH (START)</button>
+    </div>
+
+    <div id="s2" class="box hidden">
+        <h1>SCHRITT 2</h1>
+        <p>Wähle ein Thema:</p>
+        <div id="list">
+            <span class="tag" id="t1" onclick="this.classList.toggle('selected')">Intro</span>
+        </div>
+        <br>
+        <button onclick="go3()">JETZT QUIZ STARTEN</button>
+    </div>
+
+    <div id="s3" class="box hidden">
+        <h1 id="word">WORT</h1>
+        <input type="text" id="inp" style="padding:10px; font-size:1.2rem;">
+        <br><br>
+        <button onclick="alert('Eingabe war: ' + document.getElementById('inp').value)">PRÜFEN</button>
+    </div>
+
+    <script>
+        // Diese Funktionen sind absolut simpel. Wenn das nicht geht, ist JS im Browser deaktiviert.
+        function go2() {
+            console.log("Button 1 geklickt");
+            document.getElementById('s1').classList.add('hidden');
+            document.getElementById('s2').classList.remove('hidden');
+        }
+
+        function go3() {
+            console.log("Button 2 geklickt");
+            document.getElementById('s2').classList.add('hidden');
+            document.getElementById('s3').classList.remove('hidden');
+            document.getElementById('word').innerText = "borough";
+        }
+    </script>
+</body>
+</html>
